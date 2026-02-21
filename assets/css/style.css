@@ -1,0 +1,243 @@
+/* Paleta rosa + morado con buen contraste */
+:root{
+  --bg: #12081b;        /* fondo oscuro morado */
+  --card: #1b0f2a;      /* tarjetas */
+  --text: #f7e9ff;      /* texto claro */
+  --muted: #d7b9ff;     /* texto secundario */
+  --accent: #ff4fa3;    /* rosa fuerte (botones/enlaces) */
+  --accent2: #8b5cf6;   /* morado vibrante */
+  --border: rgba(255,255,255,0.12);
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: radial-gradient(1000px 600px at top left, rgba(255,79,163,0.25), transparent 60%),
+              radial-gradient(900px 500px at bottom right, rgba(139,92,246,0.25), transparent 60%),
+              var(--bg);
+  color: var(--text);
+}
+
+header{
+  padding: 22px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(255,79,163,0.18), rgba(139,92,246,0.18));
+}
+
+header p{ color: var(--muted); margin: 8px 0 0; }
+
+nav{
+  margin-top: 12px;
+}
+
+nav a{
+  margin: 0 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+nav a:hover{
+  border-color: var(--border);
+  background: rgba(255,255,255,0.06);
+}
+
+main{
+  max-width: 900px;
+  margin: 22px auto;
+  padding: 0 15px;
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.card h2, .card h3{
+  margin-top: 0;
+}
+
+a{
+  color: var(--accent);
+}
+
+a:hover{
+  color: #ff7bc0;
+}
+
+button{
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+label{ display:block; margin-top: 12px; color: var(--muted); }
+
+input{
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.25);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus{
+  border-color: rgba(255,79,163,0.7);
+  box-shadow: 0 0 0 3px rgba(255,79,163,0.18);
+}
+
+img{
+  max-width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+/* Para que el código se vea bien (si tienes <pre><code>) */
+pre{
+  background: rgba(0,0,0,0.45);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+code{ font-family: Consolas, monospace; color: #ffe3f2; }
+
+/* ===== HERO / PORTADA ===== */
+.hero{
+  position: relative;
+  max-width: 1100px;
+  margin: 30px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.hero img{
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Oscurece la imagen para que el texto se lea bien */
+.hero::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(18,8,27,0.85),
+    rgba(139,92,246,0.55),
+    rgba(255,79,163,0.55)
+  );
+}
+
+.hero-text{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  z-index: 1;
+}
+
+.hero-text h2{
+  font-size: 2.2rem;
+  margin: 0;
+  color: #fff;
+}
+
+.hero-text p{
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: #f3d9ff;
+  max-width: 500px;
+}
+
+/* ===== ABOUT (Sobre mí) ===== */
+.about-card{
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.about-text h2{
+  margin-top: 0;
+}
+
+.about-list{
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.about-photo{
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+}
+
+.about-photo img{
+  width: 100%;
+  height: 320px;
+  object-fit: cover;   /* recorta bonito sin deformar */
+  display: block;
+}
+
+/* Responsive: en pantallas pequeñas, pasa a una columna */
+@media (max-width: 800px){
+  .about-card{
+    grid-template-columns: 1fr;
+  }
+  .about-photo img{
+    height: 260px;
+  }
+}
+
+/* ===== IMAGEN DESTACADA EN POSTS (MEJORADA) ===== */
+.post-image{
+  width: 100%;
+  height: 240px;            /* más delgada = más elegante */
+  object-fit: cover;
+  object-position: center;  /* centra el recorte */
+  margin: 18px 0 22px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp{
+  from{ opacity: 0; transform: translateY(14px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 800px){
+  .post-image{ height: 180px; }
+}
+
+.post-image--html{
+  object-fit: contain;
+  background: rgba(255,255,255,0.08); /* para que no se vea vacío */
+}
